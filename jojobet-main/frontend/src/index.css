@@ -1,0 +1,23 @@
+/* Minimal base - let the original CSS handle everything */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hide "Made with Emergent" badge globally */
+[class*="emergent"],[id*="emergent"],div[class*="Emergent"],a[href*="emergent.sh"],
+body > div:last-child[style*="position: fixed"][style*="bottom"],
+body > div[style*="z-index: 2147483647"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Remove tailwind's border reset that conflicts with original CSS */
+*, ::before, ::after {
+  border-width: 0;
+  border-style: none;
+  border-color: initial;
+}

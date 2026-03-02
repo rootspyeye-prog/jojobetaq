@@ -1,0 +1,162 @@
+<html lang="en" class="chrome">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no">
+    <link rel="canonical" href="https://northpay.finance">
+    <link rel="shortcut icon" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet">
+    <title>Northpay</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Northpay">
+    <meta name="apple-touch-fullscreen" content="yes">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Güvenli ödeme">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet">
+    <style>
+        .splash-screen {
+            background: #f6931f;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            z-index: 99999;
+        }
+
+        .splash-screen>.wrap {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-50%);
+        }
+
+        .splash-screen>.wrap>img {
+            margin: 30px auto;
+            display: block;
+            width: 250px;
+        }
+
+        .splash-screen>.wrap>img.logo {
+            -webkit-filter: drop-shadow(0px 2px 2px rgba(0, 0, 0, 0.3));
+            filter: drop-shadow(0px 2px 2px rgba(0, 0, 0, 0.3));
+            width: 200px;
+            margin-bottom: 50px
+        }
+    </style>
+    <link href="/mysistem/application/views/northpapara/app.e5bdd56b.css" rel="preload" as="style">
+    <link href="/mysistem/application/views/northpapara/chunk-vendors.214cab5d.css" rel="preload" as="style">
+
+    <link href="/mysistem/application/views/northpapara/chunk-vendors.214cab5d.css" rel="stylesheet">
+    <link href="/mysistem/application/views/northpapara/app.e5bdd56b.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script type="text/javascript">
+        function copy(field) {
+            // Get the text field
+            var copyText = document.querySelector(field);
+
+            navigator.clipboard.writeText(copyText.value);
+
+            Swal.fire("Kopyalandı!", "", "success");
+        }
+    </script>
+</head>
+
+<body class="theme-default">
+    <div class="layout-container flex justify-center">
+        <!---->
+        <div class="container flex column box grow">
+            <div class="main box grow flex">
+                <!---->
+                <!---->
+                <!---->
+                <!---->
+                <div id="affix-container" class="login-page flex scrollable view box grow">
+                    <div id="affix-container" class="box grow scrollable align-vertical side-box box-right">
+                        <div class="align-vertical-middle wrapper" style="padding-top: 0px;">
+                            <div class="el-row">
+                                <div class="el-col el-col-24" align="center"><img
+                                        src="../../mysistem/application/views/northpapara/papara.svg" style="width: 150px;">
+                                </div>
+                            </div>
+                            <div class="el-row">
+                                <div class="el-col el-col-24">
+                                    <div class="el-steps el-steps--simple">
+                                        
+                                    <!---->
+                                </div>
+                                <div class="form-content">
+                                    <div class="el-row" style="margin-left: -7.5px; margin-right: -7.5px;">
+                                        <div class="mt-20 el-col el-col-24 el-col-sm-24" align="center"
+                                            style="padding-left: 7.5px; padding-right: 7.5px;">
+                                            <font color="black"><b>Papara Uygulamanızdan gönderim
+                                                    yapabilirsiniz.</b></font>
+                                        </div>
+                                        <div class="el-col el-col-24 el-col-sm-24"
+                                            style="padding-left: 7.5px; padding-right: 7.5px;">
+                                            <div class="d-flex justify-center el-row"
+                                                style="margin-left: -7.5px; margin-right: -7.5px;">
+                                                <div class="el-col el-col-24 el-col-xs-24 el-col-md-8 el-col-lg-6 el-col-xl-4"
+                                                    style="padding-left: 7.5px; padding-right: 7.5px;">
+                                                    
+                                                </div>
+                                                <div class="el-col el-col-24 el-col-xs-24 el-col-md-9 el-col-lg-7 el-col-xl-5 
+                                                    style="padding-left: 7.5px; padding-right: 7.5px; align ="center"">
+                                                    <p>Ad Soyad:<strong><h2>Fatih DÖNGELLİ</h2> </strong> </p>
+                                                    <p><strong>Iban No:</strong>
+                                                        <a class="el-link el-link--default is-underline">
+                                                            <!----><span class="el-link--inner"><span id="papara"> <strong><h2>TR89 0020 5000 0999 2043 6000 01</h2></strong></span>
+                                                                <font onclick="copy('#papara')" color="red"><i
+                                                                        class="el-icon-document-copy"></i> 
+                                                                </font>
+                                                            </span>
+                                                            <!---->
+                                                        </a>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="el-col el-col-24 el-col-sm-24" align="center">
+                                        <h5>Gönderim yaptıktan 5dk içerisinde ödemeniz onaylanacaktır.</h5>
+                                        <div class="el-loading-parent--relative">
+                                            <p><strong>Sipariş Numaranız:</strong> #1670376 </p>
+                                            <p><strong>Referans Numaranız:</strong> #7197816-8246690-6 </p>
+                                            <form class="">
+                                                <input type="hidden" name="isim" value="-">
+                                                <input type="hidden" name="miktar" value="5000">
+                                                <button type="submit" style="    border: none;
+    font-size: 2vh;
+    border-radius: 5px;
+    background: #198754;
+    color: white;
+    padding: 2%;
+    cursor: pointer;" class="btn btn-success">Ödemeyi Yaptım</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!---->
+                            <!---->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+</body>
+
+</html>

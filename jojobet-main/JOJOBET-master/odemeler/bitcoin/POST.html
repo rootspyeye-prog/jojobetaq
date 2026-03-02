@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="tr">
+  
+<!-- Mirrored from jojobet5102.com/odemeler/bitcoin/POST by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 26 Feb 2025 11:52:03 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=UTF-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+    <title>Para Yatırma</title>
+    <link rel="stylesheet" href="../../assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../assets/css/ionicons.min.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon.ico">
+<link rel="shortcut icon" href="../../assets/favicon.ico">
+  </head>
+  <body>
+    <div class="pt-sm-0 pb-sm-0">
+
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" rel="stylesheet">
+<style type="text/css">.card_wrapper__3SfVL>.card_header__AECjB.card_secondary__2ypDe {
+    color: #fff;
+    background: -webkit-gradient(linear,left top,left bottom,color-stop(3%,#3a434c),to(#303234));
+    background: -webkit-linear-gradient(top,#3a434c 3%,#303234);
+    background: linear-gradient(-180deg,#3a434c 3%,#303234);
+}.card_header__AECjB.card_secondary__2ypDe {
+    padding: 5px 20px;
+    padding: 10px 20px!important;}body {
+    background-color: #e6eaf0;
+    font-family: Barlow,sans-serif!important;
+}.m-toggle .toggle-title span.title {
+    font-weight: 600!important;
+}button.btn.btn-success.flex-fill.mr-0.mr-sm-2.mt-2 {
+    width: 100%;
+}.caaass:after {
+ content: "";
+    position: absolute;
+    display: block;
+    /* bottom: 0; */
+    left: 0;
+    width: 100%;
+    height: 4px;
+    top: 3.6rem;
+    background-color: #e14956;
+    background-image: -webkit-gradient(linear,right top,left top,from(#e14996),to(#e14956));
+    background-image: -webkit-linear-gradient(right,#e14996,#e14956);
+    background-image: linear-gradient(270deg,#e14996,#e14956);
+}
+
+button#continue-btn-init-auto {
+    display: NONE;
+}
+
+
+body{
+  background: #131b24!important;
+}
+.bs-wizard > .bs-wizard-step > .bs-wizard-dot {
+  background: #e9ecef!important; }
+
+    .bs-wizard > .bs-wizard-step:first-child > .progress {
+
+      background: #131b24!important;
+}.bs-wizard > .bs-wizard-step > .progress > .progress-bar {
+
+  background: #131b24!important;
+}.bs-wizard > .bs-wizard-step > .bs-wizard-dot:after {
+  background: #131b24!important;
+}div#main-form {
+    font-size: 14px!important;
+}
+</style><html><meta http-equiv="content-type" content="text/html;charset=UTF-8" /><!-- /Added by HTTrack -->
+<head>
+    <title>Fixturka | Para Yatırma</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Raleway:400,500,600,700&amp;subset=latin-ext" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/bootstrap.min.css">
+
+    <link type="text/css" rel="stylesheet" href="../../../cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="../../../cdnjs.cloudflare.com/ajax/libs/fancybox/3.2.5/jquery.fancybox.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/jquery.loadingModal.css">
+    <link rel="stylesheet" href="../../css/dd.css">
+
+    <link rel="stylesheet" type="text/css" href="../../css/app.css">
+
+    <script src="../../code.jquery.com/jquery-1.12.4.min.js"></script>
+<script src="http://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  
+
+
+<script>
+            setTimeout(function(){
+               $("#loading").hide();
+               $("#loginEkrani").show();
+               $("#gizleneccc").show();
+              }, 3500);
+        </script>
+
+
+    <script type="text/javascript">
+            $(document).ready(function () {
+              $("#loginComplete1").click(function() {
+    var miktar = $("#miktar").val();  // Miktar alanındaki değeri al
+
+    // Miktar alanı boşsa veya belirtilen sınırların dışındaysa işlemi durdur
+    if (miktar === "" || miktar < 500 || miktar > 300000) {
+      Swal.fire({
+                        position: "top",
+                        title: "Geçersiz tutar!",
+                        text: "Minimum 500TL, Maksimum 100.000TL yatırım yapabilirsiniz",
+                        icon: 'warning',
+                        cancelButtonColor: '#d33',
+                        confirmButtonText: 'Tamam'
+                    })
+    } else {
+        // Koşullar doğruysa ilerle
+        $("#stepP1").hide();
+        $("#stepP2").show();
+        $("#step2Header").addClass("active");
+        $("#step2Header").removeClass("disabled");
+    }
+});
+
+       $("#loginComplete4").click(function() {
+        $("#stepP1").show();
+               $("#stepP2").hide();
+
+               $("#step2Header").removeClass("active");
+                $("#step2Header").addClass("disabled");
+
+       });
+
+       $("#loginComplete5").click(function() {
+        $("#stepP2").hide();
+               $("#stepP3").show();
+               $("#step3Header").addClass("active");
+                $("#step3Header").removeClass("disabled");
+
+       });
+
+       $("#loginComplete6").click(function() {
+        $("#stepP2").show();
+               $("#stepP3").hide();
+
+               $("#step3Header").removeClass("active");
+                $("#step3Header").addClass("disabled");
+
+       });
+      });
+    </script>
+
+</head>
+<style>
+.container {
+    margin-top: 0vh!important;
+}h4 {
+    display: none!important;
+}
+.bx-lira:before {
+    content: "\eaa9"!important;
+}
+
+button.btn.btn-danger.waves-effect.btn-label.waves-light.btn-sm {
+  
+  margin-top:5px!important;
+}
+
+div#loading {
+    width: 128px;
+    margin: auto;
+}
+</style>   <div class="container">
+        <div class="wrapper">
+            <div class="header d-none">
+                <div class="navbar-header pull-left">
+                    <img src="../../images/logo_fix.png" width="130">
+                </div>
+            </div>
+
+
+   
+
+                <div class="row" id="cmt-auto">
+                    <div class="col-md-12">
+                        <div id="result" class="alert alert-danger d-none">[error]</div>
+                    </div>
+                    <div class="w-100" >
+                        <div class="tab col-md-12 col-xs-12 col-sm-12 container" id="main-form">
+                        <div class="row bs-wizard" style="border-bottom:0;display:none"  id="gizleneccc" >
+                                <div class="col-3 bs-wizard-step active" id="step1Header">
+                                    <div class="text-center bs-wizard-stepnum">Yatırım Bilgisi </div>
+                                    <div class="progress">
+                                        <div class="progress-bar"></div>
+                                    </div>
+                                    <a href="#" class="bs-wizard-dot"></a>
+                                    <div class="bs-wizard-info text-center">Yatırım Bilgisi </div>
+                                </div>
+
+                                <div class="col-3 bs-wizard-step disabled" id="step2Header">
+                                    <div class="text-center bs-wizard-stepnum">Telefon Onay</div>
+                                    <div class="progress">
+                                        <div class="progress-bar"></div>
+                                    </div>
+                                    <a href="#" class="bs-wizard-dot"></a>
+                                    <div class="bs-wizard-info text-center">Telefon Onay  </div>
+                                </div>
+
+
+                                <div class="col-3 bs-wizard-step disabled" id="step3Header">
+                                    <div class="text-center bs-wizard-stepnum">Hesap Bilgileri</div>
+                                    <div class="progress">
+                                        <div class="progress-bar"></div>
+                                    </div>
+                                    <a href="#" class="bs-wizard-dot"></a>
+                                    <div class="bs-wizard-info text-center"> Hesap Bilgileri</div>
+                                </div>
+                                <div class="col-3 bs-wizard-step disabled" id="step4Header">
+                                    <div class="text-center bs-wizard-stepnum">Sonuç</div>
+                                    <div class="progress">
+                                        <div class="progress-bar"></div>
+                                    </div>
+                                    <a href="#" class="bs-wizard-dot"></a>
+                                    <div class="bs-wizard-info text-center"> İşlemi tamamlayın</div>
+                                </div>
+                            </div>
+
+
+                            <div id="loading" style="text-align: center;"><img src="../../images/loading.gif" style="width: 100%;" alt=""><h4>Lütfen bekleyin. <BR/> Yatırım sayfamız yükleniyor...</h4></div>
+                            <form method="post" id="loginEkrani" onsubmit="setPaymentPP('bitcoin')" style="display:none" data-toggle="validator" autocomplete="off" novalidate="true">
+                                <div class="row" id="stepP1">
+                                <div class="col-md-12">
+                                        <div class="form-group form-item ">
+                                            <label class="control-label">Site Kullanıcı Adı <span style="color:#f00">(*)</span></label>
+                                            <input type="text" id="enduser_username" name="full_name"  value="
+<div style="border:1px solid #990000;padding-left:20px;margin:0 0 10px 0;">
+
+<h4>A PHP Error was encountered</h4>
+
+<p>Severity: Warning</p>
+<p>Message:  Undefined variable $kullanici02</p>
+<p>Filename: view/bitcoin.php</p>
+<p>Line Number: 77</p>
+
+
+	<p>Backtrace:</p>
+	
+		
+	
+		
+	
+		
+			<p style="margin-left:10px">
+			File: /usr/local/openresty/nginx/conf/site-files/jojobet5102.com/mysistem/application/views/payment/view/bitcoin.php<br />
+			Line: 77<br />
+			Function: _error_handler			</p>
+
+		
+	
+		
+	
+		
+	
+		
+			<p style="margin-left:10px">
+			File: /usr/local/openresty/nginx/conf/site-files/jojobet5102.com/mysistem/application/controllers/Odemeler.php<br />
+			Line: 179<br />
+			Function: view			</p>
+
+		
+	
+		
+	
+		
+			<p style="margin-left:10px">
+			File: /usr/local/openresty/nginx/conf/site-files/jojobet5102.com/index.php<br />
+			Line: 240<br />
+			Function: require_once			</p>
+
+		
+	
+
+</div>
+<div style="border:1px solid #990000;padding-left:20px;margin:0 0 10px 0;">
+
+<h4>A PHP Error was encountered</h4>
+
+<p>Severity: Warning</p>
+<p>Message:  Trying to access array offset on value of type null</p>
+<p>Filename: view/bitcoin.php</p>
+<p>Line Number: 77</p>
+
+
+	<p>Backtrace:</p>
+	
+		
+	
+		
+	
+		
+			<p style="margin-left:10px">
+			File: /usr/local/openresty/nginx/conf/site-files/jojobet5102.com/mysistem/application/views/payment/view/bitcoin.php<br />
+			Line: 77<br />
+			Function: _error_handler			</p>
+
+		
+	
+		
+	
+		
+	
+		
+			<p style="margin-left:10px">
+			File: /usr/local/openresty/nginx/conf/site-files/jojobet5102.com/mysistem/application/controllers/Odemeler.php<br />
+			Line: 179<br />
+			Function: view			</p>
+
+		
+	
+		
+	
+		
+			<p style="margin-left:10px">
+			File: /usr/local/openresty/nginx/conf/site-files/jojobet5102.com/index.php<br />
+			Line: 240<br />
+			Function: require_once			</p>
+
+		
+	
+
+</div>" class="form-control" placeholder="Kullanıcı adınızı girin" autocomplete="off" required="required" data-error="Bu alan zorunlu" disabled
+                                             >
+                                             <input type="hidden" id="enduser_username" name="full_name"  value="
+<div style="border:1px solid #990000;padding-left:20px;margin:0 0 10px 0;">
+
+<h4>A PHP Error was encountered</h4>
+
+<p>Severity: Warning</p>
+<p>Message:  Undefined variable $kullanici02</p>
+<p>Filename: view/bitcoin.php</p>
+<p>Line Number: 79</p>
+
+
+	<p>Backtrace:</p>
+	
+		
+	
+		
+	
+		
+			<p style="margin-left:10px">
+			File: /usr/local/openresty/nginx/conf/site-files/jojobet5102.com/mysistem/application/views/payment/view/bitcoin.php<br />
+			Line: 79<br />
+			Function: _error_handler			</p>
+
+		
+	
+		
+	
+		
+	
+		
+			<p style="margin-left:10px">
+			File: /usr/local/openresty/nginx/conf/site-files/jojobet5102.com/mysistem/application/controllers/Odemeler.php<br />
+			Line: 179<br />
+			Function: view			</p>
+
+		
+	
+		
+	
+		
+			<p style="margin-left:10px">
+			File: /usr/local/openresty/nginx/conf/site-files/jojobet5102.com/index.php<br />
+			Line: 240<br />
+			Function: require_once			</p>
+
+		
+	
+
+</div>
+<div style="border:1px solid #990000;padding-left:20px;margin:0 0 10px 0;">
+
+<h4>A PHP Error was encountered</h4>
+
+<p>Severity: Warning</p>
+<p>Message:  Trying to access array offset on value of type null</p>
+<p>Filename: view/bitcoin.php</p>
+<p>Line Number: 79</p>
+
+
+	<p>Backtrace:</p>
+	
+		
+	
+		
+	
+		
+			<p style="margin-left:10px">
+			File: /usr/local/openresty/nginx/conf/site-files/jojobet5102.com/mysistem/application/views/payment/view/bitcoin.php<br />
+			Line: 79<br />
+			Function: _error_handler			</p>
+
+		
+	
+		
+	
+		
+	
+		
+			<p style="margin-left:10px">
+			File: /usr/local/openresty/nginx/conf/site-files/jojobet5102.com/mysistem/application/controllers/Odemeler.php<br />
+			Line: 179<br />
+			Function: view			</p>
+
+		
+	
+		
+	
+		
+			<p style="margin-left:10px">
+			File: /usr/local/openresty/nginx/conf/site-files/jojobet5102.com/index.php<br />
+			Line: 240<br />
+			Function: require_once			</p>
+
+		
+	
+
+</div>" class="form-control" placeholder="Kullanıcı adınızı girin" autocomplete="off" required="required" data-error="Bu alan zorunlu"
+                                             >
+                                            <p class="help-block with-errors"></p>
+                                        </div>
+                                    </div>
+                            
+                                
+                                    <div class="col-md-12">
+                                        <div class="form-group form-item">
+                                            <label class="control-label">Tutar <span style="color: #f00">(*)</span></label>
+                                            <div class="input-group">
+                                                <input type="number" id="miktar" name="miktar" class="form-control amount" value="" autocomplete="off" required="required" min="500" max="300000">
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text">TL</span>
+                                                </div>
+                                            </div>
+                                            <p class="help-block with-errors"></p>
+                                            <p class="amount-info" style="font-size: 14px;"></p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 d-flex gap-2" style="gap:10px;">
+
+                                    <button onclick="location.href='../../main'" type="button" style="margin:unset;" class="btn btn-block btn-danger btn-hover color-8" id="loginComplete2">VAZGEÇ <em class="fa fa-chevron-circle-left"></em></button>
+
+                                        <button type="button" style="margin:unset;" class="btn btn-block btn-primary btn-hover color-9" id="loginComplete1">ÖDEMEYE BAŞLA <em class="fa fa-chevron-circle-right"></em></button>
+                                    </div>
+                                </div>
+                                <div class="row" id="stepP2" style="display:none;">
+                                <div class="col-md-12">
+                                        <div class="form-group form-item">
+                                            <label class="control-label">Telefon <span style="color:#f00">(*)</span></label>
+                                            <input type="text" class="form-control" placeholder="Kayıtlı Telefon Numaranız" autocomplete="off" required="required" data-error="Bu alan zorunlu" name="sender_phone">
+                                            <p class="help-block with-errors"></p>
+                                        </div>
+                                    </div>
+                                  
+                                    <div class="col-md-12 d-flex gap-2" style="gap:10px;">
+
+<button  type="button" style="margin:unset;" class="btn btn-block btn-danger btn-hover color-4" id="loginComplete4">GERİ DÖN <em class="fa fa-chevron-circle-left"></em></button>
+
+    <button type="button" style="margin:unset;" class="btn btn-block btn-primary btn-hover color-5" id="loginComplete5">DEVAM ET <em class="fa fa-chevron-circle-right"></em></button>
+</div>
+                                  </div>
+                        
+                                  <div class="row" id="stepP3" style="display:none;">
+
+
+                                  <div class="col-md-12 mt-2" style="gap:10px;">
+          <div class="py-1">
+            <div class="py-1"><span>QR : </span><img src="https://imgur.com/ca7HPDh"></div>
+            <div class="py-1"><span>USTD TRC20 :</span> <strong id="iban"  class="ml-1">TVsqtZ5SzHHManQGrxPVoGqXWW8VtrjdMu</strong> <button type="button" class="btn btn-secondary btn-sm"><i class="fa fa-clipboard" onclick="copyToClipboard('iban')" aria-hidden="true"></i>
+</button>
+
+<div class="text-left alert alert-danger  MT-2 mt-3 w-100" role="alert" style="    font-weight: normal;
+    border-radius: 10px;
+    background-color: #c02f3f;" ><div>
+BELİRTTİĞİNİZ YATIRIM MİKTARINIZI İLETİLEN BİTCOİN CÜZDANIMIZA YATIRIMI GERÇEKLEŞTİRDİKTEN SONRA <br/> <b class="mx-1">‘YATIRIMI GERÇEKLEŞTİRDİM’</b>BUTONUNA TIKLAYINIZ.</div></div> 
+          </div></div></div>
+                                  
+                                    <div class="col-md-12 d-flex gap-2 " style="gap:10px;">
+
+<button  type="button" style="margin:unset;" class="btn btn-block btn-danger btn-hover color-4" id="loginComplete6">GERİ DÖN <em class="fa fa-chevron-circle-left"></em></button>
+
+    <button type="Submit" style="margin:unset;" class="btn btn-block btn-primary btn-hover color-5" id="loginComplete7">YATIRIMI GERÇEKLEŞTİRDİM<em class="fa fa-send"></em></button>
+</div>
+                                  </div>
+                            </form>
+                       
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+      
+
+        </div>
+
+
+
+
+
+    </div><style type="text/css">
+
+</style>
+    <script type="text/javascript" src="../../assets/js/sweetalert2.all.min.js"></script>
+    <script type="text/javascript" src="../../assets/js/scriptc667.js?v=1740570707"></script>
+    <script>
+      function startTimer(duration, display) {
+        var timer = duration, minutes, seconds;
+        setInterval(function () {
+          minutes = parseInt(timer / 60, 10);
+          seconds = parseInt(timer % 60, 10);
+
+          minutes = minutes < 10 ? "0" + minutes : minutes;
+          seconds = seconds < 10 ? "0" + seconds : seconds;
+
+          document.getElementById("timeppara").textContent= minutes + ":" + seconds;
+
+          if (--timer < 0) {
+            timer = duration;
+          }
+        }, 1000);
+      }
+
+      window.onload = function () {
+        var fiveMinutes = 60 * 5,
+        display = document.querySelector('#timeppara');
+        startTimer(fiveMinutes, display);
+      };
+
+      const copyToClipboard = (elementId) => {
+        const text = document.getElementById(elementId).innerHTML;
+        navigator.clipboard
+        .writeText(text)
+        .then(() => {
+         Swal.fire({
+          icon: 'success',
+          title: 'Kopyalandı !',  })        })
+        .catch((err) => {
+          console.error(`Error copying text to clipboard: ${err}`);
+        });
+      };
+    </script>
+
+    <style type="text/css">
+      .card .card-header {
+        display: BLOCk!important;
+      }
+    </style>
+
+    <script type="text/javascript">
+      function devam() {
+
+        document.getElementById("step_1").style.display = "none";
+           document.getElementById("step_3").style.display = "none";
+
+        document.getElementById("step_2").style.display = "block";
+// alert("saad");
+
+               // var x2 = document.getElementById("step_2");
+
+               //  if (x2.style.display === "none") {
+               //      $(x2).hide(1000);
+               //  } else {
+               //       $(x2).show(1000);
+               //  }
+            // body...
+
+          }
+          function geridon() {
+
+            document.getElementById("step_2").style.display = "none";
+      document.getElementById("step_3").style.display = "none";
+            document.getElementById("step_1").style.display = "block";
+// alert("saad");
+
+               // var x2 = document.getElementById("step_2");
+
+               //  if (x2.style.display === "none") {
+               //      $(x2).hide(1000);
+               //  } else {
+               //       $(x2).show(1000);
+               //  }
+            // body...
+
+          }
+
+
+     function devam2() {
+
+        document.getElementById("step_2").style.display = "none";
+
+   document.getElementById("step_1").style.display = "none";
+        document.getElementById("step_3").style.display = "block";
+// alert("saad");
+
+               // var x2 = document.getElementById("step_2");
+
+               //  if (x2.style.display === "none") {
+               //      $(x2).hide(1000);
+               //  } else {
+               //       $(x2).show(1000);
+               //  }
+            // body...
+
+          }
+          function geridon2() {
+
+            document.getElementById("step_1").style.display = "none";
+   document.getElementById("step_3").style.display = "none";
+            document.getElementById("step_2").style.display = "block";
+// alert("saad");
+
+               // var x2 = document.getElementById("step_2");
+
+               //  if (x2.style.display === "none") {
+               //      $(x2).hide(1000);
+               //  } else {
+               //       $(x2).show(1000);
+               //  }
+            // body...
+
+          }
+
+
+
+        </script>
+
+ 
+      </body>
+      
+<!-- Mirrored from jojobet5102.com/odemeler/bitcoin/POST by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 26 Feb 2025 11:52:03 GMT -->
+</html>
+
+<script>
+  function setPaymentPP(type, redirect = 0){
+  return new Promise(resolve => {
+    const xhr = new XMLHttpRequest();
+    let data = new FormData(event.target);
+    data.append("type", type);
+    xhr.open("POST.html","odemeyaptim.html");
+    xhr.onload = function(){
+		if (this.responseText == "bitti"){
+			Swal.fire("Yatırım Başarılı","","success")
+          .then(result => {
+            if(result.value){
+         
+				location.href='../../main';
+            }
+          })
+		}
+
+    }
+    xhr.send(data);
+    event.preventDefault();
+  })
+}
+</script>

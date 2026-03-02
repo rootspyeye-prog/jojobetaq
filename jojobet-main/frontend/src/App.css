@@ -1,0 +1,459 @@
+/* Override Tailwind resets that conflict with original CSS */
+*, ::before, ::after {
+  border-style: none;
+}
+
+@keyframes slideInRight{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* Hide "Made with Emergent" badge */
+[class*="emergent"],
+a[href*="emergent.sh"],
+div[style*="emergent"],
+#emergent-badge,
+[id*="emergent"],
+div[class*="Emergent"],
+div[class*="emergent"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+/* Target the fixed badge specifically by position */
+body > div:last-child[style*="position: fixed"][style*="bottom"],
+body > div[style*="z-index: 2147483647"],
+body > div[style*="Made with"] {
+  display: none !important;
+}
+
+/* Ensure header sits above the layout */
+#MainContainer {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+#MainContainer > .App {
+  flex: 1;
+}
+
+/* SportsBanner styles */
+.SportsBanner {
+  width: 100%;
+  overflow: hidden;
+}
+.SportsBanner img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Custom content area styles */
+.CustomContent img {
+  max-width: 100%;
+  height: auto;
+}
+.CustomContent--top_left_1 img {
+  width: 100%;
+}
+
+/* Sidebar left banner images */
+.Sidebar--Left .CustomContent p {
+  line-height: 0;
+}
+.Sidebar--Left .CustomContent p a {
+  display: inline-block;
+}
+
+/* Match list area */
+.MatchListArea {
+  background-color: #242424;
+  min-height: 400px;
+}
+.GroupedMatchList {
+  width: 100%;
+}
+
+/* OM-Nav sports nav horizontal */
+.OM-Nav--Main {
+  z-index: 1;
+  position: relative;
+}
+
+/* Right sidebar promo images */
+.CustomContent--bottom_right_1 img,
+.CustomContent--bottom_right_2 img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* Tabs Live/Upcoming */
+.OM-Tabs--LiveUpcoming {
+  width: 100%;
+}
+.TabsHeader {
+  display: flex;
+  background: #171c2c;
+}
+.TabsHeader__Item {
+  flex: 1;
+  text-align: center;
+  padding: 10px 0;
+  font-size: 13px;
+  font-family: 'Fira Sans', sans-serif;
+  color: #dad9e3;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+.TabsHeader__Item--active {
+  color: #ffcd36;
+  border-bottom-color: #ffcd36;
+}
+.TabsHeader__Item:hover {
+  color: #ffcd36;
+}
+
+/* Banner slider navigation */
+.BannerSlider {
+  position: relative;
+}
+.BannerSlider__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  cursor: pointer;
+  z-index: 2;
+  font-size: 24px;
+  border-radius: 4px;
+}
+.BannerSlider__nav--prev {
+  left: 8px;
+}
+.BannerSlider__nav--next {
+  right: 8px;
+}
+
+/* ===== SPORTS NAV ROW (below banner) ===== */
+.sports-nav-row {
+  background: #1a2e0a;
+  position: relative;
+  order: 13 !important;
+}
+.sports-nav-scroll {
+  display: flex;
+  align-items: stretch;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sports-nav-scroll::-webkit-scrollbar {
+  display: none;
+}
+.sports-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 90px;
+  padding: 8px 10px 6px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+.sports-nav-item--active {
+  background: #3d6b1a;
+}
+.sports-nav-item:hover {
+  background: rgba(61,107,26,0.5);
+}
+.sports-nav-count {
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffcd36;
+  font-family: 'Fira Sans', sans-serif;
+  margin-bottom: 2px;
+}
+.sports-nav-icon {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  margin-bottom: 4px;
+}
+.sports-nav-name {
+  font-size: 11px;
+  color: #fff;
+  font-family: 'Fira Sans', sans-serif;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.sports-nav-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0 8px;
+  flex-shrink: 0;
+}
+
+/* ===== LEAGUE FILTER ROW ===== */
+.league-filter-row {
+  background: #111;
+  position: relative;
+  order: 14 !important;
+}
+.OM-Tabs--LiveUpcoming {
+  order: 15 !important;
+}
+.MatchListArea {
+  order: 16 !important;
+}
+.league-filter-scroll {
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 10px 8px;
+  gap: 8px;
+}
+.league-filter-scroll::-webkit-scrollbar {
+  display: none;
+}
+.league-filter-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 20px;
+  background: #1a2e0a;
+  color: #dad9e3;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'Fira Sans', sans-serif;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+  flex-shrink: 0;
+}
+.league-filter-pill--active {
+  background: #3d6b1a;
+  color: #ffcd36;
+}
+.league-filter-pill:hover {
+  background: rgba(61,107,26,0.6);
+}
+.league-filter-flag {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.league-filter-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+/* ===== REGISTER PAGE RESPONSIVE ===== */
+.register-image-side {
+  display: flex;
+}
+@media screen and (max-width: 768px) {
+  .register-image-side {
+    display: none !important;
+  }
+}
+
+/* ===== GAME SECTIONS ===== */
+.game-sections-container {
+  background: #111;
+  padding: 8px 0;
+}
+.game-section {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.game-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 10px 8px;
+  font-family: 'Fira Sans', sans-serif;
+}
+.game-section-title {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.game-section-count {
+  color: #dad9e3;
+  font-size: 12px;
+  cursor: pointer;
+}
+.game-grid-desktop {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  padding: 0 10px;
+}
+.game-grid-mobile {
+  display: none;
+}
+.game-card {
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+}
+.game-card-img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+  background: #1a1a1a;
+}
+.game-card-name {
+  color: #dad9e3;
+  font-size: 11px;
+  margin-top: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.game-show-more-wrap {
+  display: none;
+}
+.game-show-more-btn {
+  width: 100%;
+  padding: 10px;
+  background: #1a1a1a;
+  color: #ffcd36;
+  border: 1px solid #333;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Fira Sans', sans-serif;
+  cursor: pointer;
+  text-align: center;
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media screen and (max-width: 768px) {
+  /* Hide sidebars on mobile */
+  .App .Sidebar--Left,
+  .App .Sidebar--Right {
+    display: none !important;
+  }
+
+  /* Main content takes full width */
+  .App .Content {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Show mobile bottom nav */
+  .mobile-bottom-nav {
+    display: flex !important;
+  }
+
+  /* Add bottom padding for fixed nav */
+  #MainContainer {
+    padding-bottom: 56px;
+  }
+
+  /* Header: show mobile, hide desktop */
+  .header-desktop-top {
+    display: none !important;
+  }
+  .header-desktop-nav {
+    display: none !important;
+  }
+  .header-mobile-top {
+    display: flex !important;
+  }
+  .header-mobile-secondnav {
+    display: flex !important;
+  }
+
+  /* Sports nav scroll on mobile */
+  .OM-Slider__Bar {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .OM-Slider__Container {
+    flex-wrap: nowrap !important;
+  }
+  .OM-Slider__Controls {
+    display: none !important;
+  }
+
+  /* Banner adjustments */
+  .SportsBanner {
+    height: auto !important;
+  }
+  .SportsBanner img {
+    width: 100%;
+    height: auto !important;
+    object-fit: cover;
+  }
+  .BannerSlider__nav {
+    padding: 6px 10px;
+    font-size: 20px;
+  }
+
+  /* Footer full width on mobile */
+  footer[data-testid="footer"] {
+    margin: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  /* Game sections: mobile 2-col grid */
+  .game-grid-desktop {
+    display: none !important;
+  }
+  .game-grid-mobile {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    padding: 0 10px;
+  }
+  .game-show-more-wrap {
+    display: block !important;
+    padding: 8px 10px 0;
+  }
+  .game-card-name {
+    font-size: 12px;
+    margin-top: 6px;
+    padding: 0 2px;
+  }
+  .game-section-title {
+    font-size: 13px;
+  }
+  .game-section-count {
+    font-size: 11px;
+  }
+}
+
+/* ===== FOOTER FULL WIDTH ===== */
+footer[data-testid="footer"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}

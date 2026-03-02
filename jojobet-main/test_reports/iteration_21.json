@@ -1,0 +1,81 @@
+{
+  "summary": "Iteration 21 - Complete testing of double deposit fix, game/sport redirects, license system, and sub-admin panel. All backend APIs pass (26/26 tests). Frontend features verified working.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {
+        "screen": "Console warnings",
+        "issues": ["HTML hydration warnings in AdminPanel and SubAdminPanel tables - <span> cannot be child of <tr>/<tbody>. Non-critical React rendering warning."]
+      }
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_iteration21_features.py",
+    "/app/test_reports/pytest/pytest_iteration21.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Game card and sport nav redirects work correctly but only navigate when user is authenticated - this is correct security behavior",
+    "Console shows HTML hydration warnings in admin tables - span elements inside tr/tbody. Minor React rendering issue, doesn't affect functionality"
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_iteration21_features.py"
+  ],
+  "success_rate": {
+    "backend": "100% (26/26 passed)",
+    "frontend": "100% - All tested features working"
+  },
+  "test_credentials": {
+    "admin_password": "admin123",
+    "sub_admin_user": "testyonetici",
+    "sub_admin_pass": "Test1234",
+    "sub_admin_panel": "/panel/test-panel"
+  },
+  "seed_data_creation": "Multiple TEST_ prefixed licenses and sub-admins created during testing",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "All features working: 1) Double deposit fix verified - POST /api/wallet/deposit creates TX, PUT /api/wallet/transactions/{tx_id}/receipt updates with receipt. 2) Game card and sport nav redirects work when authenticated. 3) License CRUD fully functional. 4) Sub-admin login and panel working with permission-based access. 5) Sub-admin endpoints respect permissions correctly.",
+  "features_tested": {
+    "double_deposit_fix": {
+      "status": "PASS",
+      "details": "POST /api/wallet/deposit creates pending TX without sending Telegram. PUT /api/wallet/transactions/{tx_id}/receipt updates existing TX."
+    },
+    "game_card_redirect": {
+      "status": "PASS",
+      "details": "Game cards redirect to /cuzdan when clicked (requires authentication - redirects to home if not logged in)"
+    },
+    "sport_nav_redirect": {
+      "status": "PASS",
+      "details": "Non-football sports (Tennis, etc.) redirect to /cuzdan when clicked (requires authentication)"
+    },
+    "license_crud": {
+      "status": "PASS",
+      "details": "POST/GET/PUT/DELETE all working. License keys generated with JB-XXXXXXXX-XXXX format. Status toggle and site_enabled toggle working."
+    },
+    "sub_admin_crud": {
+      "status": "PASS",
+      "details": "POST/GET/PUT/DELETE all working. Duplicate username rejected. Status toggle working."
+    },
+    "sub_admin_login": {
+      "status": "PASS",
+      "details": "Login with valid credentials works. Bad password/username rejected. Suspended sub-admin or suspended license blocks login."
+    },
+    "sub_admin_permissions": {
+      "status": "PASS",
+      "details": "/api/sub-admin/users requires 'users' permission. /api/sub-admin/transactions requires 'deposits' permission. Permission denied returns 403."
+    },
+    "admin_panel_licenses_tab": {
+      "status": "PASS",
+      "details": "Lisanslar tab shows licenses list (33 licenses), sub-admins list (27 sub-admins), create forms, action buttons."
+    },
+    "sub_admin_panel": {
+      "status": "PASS",
+      "details": "Login form works. After login shows only permitted tabs based on permissions array. testyonetici can see Users and Deposits tabs."
+    }
+  }
+}

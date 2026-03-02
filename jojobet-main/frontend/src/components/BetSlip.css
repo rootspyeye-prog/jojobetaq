@@ -1,0 +1,326 @@
+/* ===== BET SLIP ===== */
+.bs-wrap {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 400px;
+  max-width: calc(100vw - 32px);
+  z-index: 99990;
+  font-family: 'Fira Sans', sans-serif;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.6);
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+}
+.bs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #ffcd36;
+  cursor: pointer;
+}
+.bs-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bs-icon {
+  font-size: 16px;
+  color: #0e1e0e;
+}
+.bs-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0e1e0e;
+}
+.bs-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  background: #0e1e0e;
+  color: #ffcd36;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 0 6px;
+}
+.bs-chevron {
+  color: #0e1e0e;
+  font-size: 14px;
+}
+.bs-body {
+  background: #0d1a06;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+.bs-item {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.bs-item-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bs-pick {
+  background: #1a3a1a;
+  color: #ffcd36;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.bs-odd {
+  color: #4caf50;
+  font-weight: 700;
+  font-size: 14px;
+}
+.bs-remove {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: #ff4444;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0 4px;
+}
+.bs-match-text {
+  color: #e0e0e0;
+  font-size: 13px;
+  margin-top: 6px;
+}
+.bs-league-text {
+  color: #666;
+  font-size: 11px;
+  margin-top: 2px;
+}
+.bs-footer {
+  padding: 16px;
+}
+.bs-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: #aaa;
+  font-size: 13px;
+}
+.bs-total-odds {
+  color: #ffcd36;
+  font-weight: 700;
+  font-size: 16px;
+}
+.bs-win {
+  color: #4caf50;
+  font-weight: 700;
+  font-size: 16px;
+}
+.bs-stake-wrap {
+  margin-bottom: 12px;
+}
+.bs-stake-lbl {
+  display: block;
+  color: #888;
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+.bs-stake-input {
+  width: 100%;
+  padding: 10px 12px;
+  background: #1a2a1a;
+  border: 1px solid #2a4a2a;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.bs-stake-input:focus {
+  border-color: #ffcd36;
+}
+.bs-place {
+  width: 100%;
+  padding: 14px;
+  background: #ffcd36;
+  color: #0e1e0e;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  margin-bottom: 8px;
+}
+.bs-place:hover {
+  background: #e5b800;
+}
+.bs-clear {
+  width: 100%;
+  padding: 10px;
+  background: none;
+  color: #ff4444;
+  border: 1px solid rgba(255, 68, 68, 0.3);
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* ===== MESSAGES ===== */
+.bs-message {
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 10px;
+  text-align: center;
+  font-weight: 600;
+}
+.bs-message.success {
+  background: rgba(76, 175, 80, 0.15);
+  color: #4caf50;
+  border: 1px solid rgba(76, 175, 80, 0.3);
+}
+.bs-message.error {
+  background: rgba(255, 68, 68, 0.15);
+  color: #ff4444;
+  border: 1px solid rgba(255, 68, 68, 0.3);
+}
+
+/* ===== SUCCESS OVERLAY ===== */
+.bs-success-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: bsOverlayIn 0.3s ease;
+}
+@keyframes bsOverlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.bs-success-card {
+  background: linear-gradient(160deg, #0d1a06 0%, #142a0a 100%);
+  border: 1px solid rgba(76, 175, 80, 0.25);
+  border-radius: 20px;
+  padding: 40px 36px 32px;
+  width: 340px;
+  max-width: 90vw;
+  text-align: center;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(76, 175, 80, 0.1);
+  animation: bsCardIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes bsCardIn {
+  from { transform: scale(0.7) translateY(30px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+.bs-success-check {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 20px;
+}
+.bs-check-svg {
+  width: 72px;
+  height: 72px;
+}
+.bs-check-circle {
+  stroke: #4caf50;
+  stroke-width: 2.5;
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  animation: bsCircle 0.6s 0.15s ease forwards;
+}
+@keyframes bsCircle {
+  to { stroke-dashoffset: 0; }
+}
+.bs-check-path {
+  stroke: #4caf50;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: bsTick 0.4s 0.5s ease forwards;
+}
+@keyframes bsTick {
+  to { stroke-dashoffset: 0; }
+}
+.bs-success-title {
+  color: #4caf50;
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0 0 20px;
+  letter-spacing: -0.3px;
+}
+.bs-success-details {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+.bs-success-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  color: #888;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+.bs-success-row:last-child {
+  border-bottom: none;
+}
+.bs-success-val {
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+}
+.bs-success-val.gold { color: #ffcd36; }
+.bs-success-val.green { color: #4caf50; font-size: 16px; }
+.bs-success-sub {
+  color: #555;
+  font-size: 13px;
+  margin: 0;
+  font-style: italic;
+}
+.bs-place:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 480px) {
+  .bs-wrap {
+    width: 100%;
+    max-width: 100%;
+    left: 0;
+    transform: none;
+    border-radius: 12px 12px 0 0;
+  }
+  .bs-body {
+    max-height: 40vh;
+  }
+  .bs-item {
+    padding: 10px 12px;
+  }
+  .bs-match-text {
+    font-size: 12px;
+  }
+  .bs-footer {
+    padding: 12px;
+  }
+  .bs-place {
+    padding: 12px;
+    font-size: 15px;
+  }
+  .bs-stake-input {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+}

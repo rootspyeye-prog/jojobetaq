@@ -1,0 +1,96 @@
+{
+  "summary": "Iteration 17 - Complete test of separate Hesap Ozeti/Oyun Gecmisi pages + Admin Jojobet modal. All features verified working correctly: AccountSummary shows ONLY 'Odeme Gecmisi' title with sub-tabs (no Oyun Gecmisi tab), NEW GameHistory page at /oyun-gecmisi with date filters, ProfilePage links correctly updated (OYUN GECMISIM->oyun-gecmisi, HESAP OZETIM->hesap-ozeti), Admin panel has 'Jojobet Verileri' button for bridge users, Jojobet modal shows scraped data sections. 13/13 backend tests passed.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Admin Panel", "issues": ["Minor React hydration warnings about span inside tr/tbody - not blocking functionality (known issue from iteration 16)"]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_iteration17.py",
+    "/app/test_reports/pytest/pytest_iteration17.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "AccountSummary.js: Correctly shows 'Odeme Gecmisi' as page title with sub-tabs 'Odeme Gecmisi' and 'Cekim Gecmisi'",
+    "GameHistory.js: New page at /oyun-gecmisi with proper title 'Oyun Gecmisi', date filters, per-page options (10/25/50), empty state message",
+    "ProfilePage.js: Line 12 correctly links 'OYUN GECMISIM' to /oyun-gecmisi, Line 13 'HESAP OZETIM' to /hesap-ozeti",
+    "AdminPanel.js: Shows 'Jojobet Verileri' button only for users with register_source='jojobet', modal displays Spor/Oyun/Odeme Gecmisi sections",
+    "server.py: GET /api/admin/user-jojobet-data/{user_id} correctly returns empty arrays for new users and actual data for users with scraped history",
+    "All three pages (/hesap-ozeti, /oyun-gecmisi, /spor-gecmisi) correctly redirect unauthenticated users to home"
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_iteration17.py"
+  ],
+  "success_rate": {
+    "backend": "100% - 13/13 tests passed",
+    "frontend": "100% - All UI elements verified via Playwright"
+  },
+  "test_credentials": {
+    "admin_password": "admin123",
+    "test_user": "Register via API: POST /api/auth/register then set localStorage 'jojo_token'",
+    "jojobet_bridge_user": "unalkemal641 - registered via Jojobet bridge, has 'Jojobet Verileri' button"
+  },
+  "seed_data_creation": "Test users created with prefix TEST_iter17_, TEST_pw17_, TEST_reg17_, TEST_dup17_ for testing",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Iteration 17 complete. Three main changes verified: 1) AccountSummary (/hesap-ozeti) now shows ONLY payment history ('Odeme Gecmisi' title + sub-tabs 'Odeme Gecmisi'/'Cekim Gecmisi') - NO Oyun Gecmisi tab. 2) NEW GameHistory page at /oyun-gecmisi shows game history with title 'Oyun Gecmisi', date filters, per-page options. 3) Admin panel shows 'Jojobet Verileri' button for users with register_source='jojobet', clicking opens modal with Spor/Oyun/Odeme Gecmisi sections. SportsHistory at /spor-gecmisi unchanged. ProfilePage links verified: OYUN GECMISIM -> /oyun-gecmisi, HESAP OZETIM -> /hesap-ozeti. All auth redirects working.",
+  "tests_executed": {
+    "backend_api_tests": [
+      "GET /api/ health check - PASS",
+      "GET /api/admin/user-jojobet-data/{user_id} requires auth - PASS",
+      "GET /api/admin/user-jojobet-data/{user_id} with admin token returns data - PASS",
+      "GET /api/admin/user-jojobet-data/{user_id} for non-existent user returns empty - PASS",
+      "GET /api/admin/users includes register_source field - PASS",
+      "GET /api/user/jojobet-data requires auth - PASS",
+      "GET /api/user/jojobet-data with token returns user data - PASS",
+      "POST /api/admin/login with admin123 succeeds - PASS",
+      "POST /api/admin/login wrong password fails - PASS",
+      "POST /api/auth/register returns token and user - PASS",
+      "Duplicate username registration rejected - PASS",
+      "GET /api/auth/me requires token - PASS",
+      "GET /api/auth/me with valid token returns user - PASS"
+    ],
+    "playwright_ui_tests": [
+      "Unauthenticated /hesap-ozeti redirects to home - PASS",
+      "Unauthenticated /oyun-gecmisi redirects to home - PASS",
+      "Unauthenticated /spor-gecmisi redirects to home - PASS",
+      "Register test user via API - PASS",
+      "Authenticated user can access /hesap-ozeti - PASS",
+      "AccountSummary title shows 'Odeme Gecmisi' - PASS",
+      "Sub-tabs 'Odeme Gecmisi' and 'Cekim Gecmisi' present - PASS",
+      "No 'Oyun Gecmisi' tab on AccountSummary - PASS (correct)",
+      "Authenticated user can access /oyun-gecmisi - PASS",
+      "GameHistory page component found (data-testid) - PASS",
+      "GameHistory title shows 'Oyun Gecmisi' - PASS",
+      "Date filters (start, end, button) present - PASS",
+      "Per-page options 10/25/50 present - PASS",
+      "Empty game history message shown - PASS",
+      "SportsHistory page accessible - PASS",
+      "Sports tabs (Canli, Acik, Sonuclanmis) present - PASS",
+      "ProfilePage accessible - PASS",
+      "OYUN GECMISIM button found - PASS",
+      "HESAP OZETIM button found - PASS",
+      "Click OYUN GECMISIM navigates to /oyun-gecmisi - PASS",
+      "Click HESAP OZETIM navigates to /hesap-ozeti - PASS",
+      "Admin login works with admin123 - PASS",
+      "Jojobet Verileri button visible for bridge users - PASS",
+      "Jojobet modal opens with user data sections - PASS",
+      "Modal contains Spor/Oyun/Odeme Gecmisi sections - PASS",
+      "Sitemizden label visible for site users - PASS"
+    ]
+  },
+  "screenshots_captured": [
+    ".screenshots/hesap_ozeti_v17.png - AccountSummary page showing Odeme Gecmisi title and sub-tabs",
+    ".screenshots/oyun_gecmisi_v17.png - New GameHistory page showing Oyun Gecmisi title with date filters",
+    ".screenshots/spor_gecmisi_v17.png - SportsHistory page with tabs and filters",
+    ".screenshots/profil_page_v17.png - Profile page after clicking HESAP OZETIM",
+    ".screenshots/admin_jojobet_modal.png - Admin panel with Jojobet Verileri modal open",
+    ".screenshots/admin_users_tab_v17.png - Admin users list showing register sources"
+  ]
+}
